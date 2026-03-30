@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Estudiantes</title>
+</head>
+<body>
+    <h1>Lista de estudiantes</h1>
+
+    {% if estudiantes %}
+        <ul>
+        {% for e in estudiantes %}
+            <li>{{ e.nombre }} - {{ e.email }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay estudiantes registrados.</p>
+    {% endif %}
+
+    <h2>Estadísticas</h2>
+    <p>Total: {{ stats.total }}</p>
+    <p>Activos: {{ stats.activos }}</p>
+    <p>Inactivos: {{ stats.inactivos }}</p>
+    <p>Promedio general: {{ stats.promedio_general }}</p>
+</body>
+</html>
